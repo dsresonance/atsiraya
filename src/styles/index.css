@@ -1,0 +1,162 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-terracotta: #B86148;
+  --color-offwhite: #FAF9F5;
+  --color-muted-green: #586B50;
+  --color-pale-cream: #F0EDCF;
+  --color-soft-blush: #F3D8CF;
+  --color-warm-sand: #E9DFCC;
+  --color-deep-botanical: #354A37;
+  --color-warm-charcoal: #34352D;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-offwhite);
+    color: var(--color-warm-charcoal);
+    font-family: 'Lato', system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    background-color: var(--color-offwhite);
+    color: var(--color-warm-charcoal);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 400;
+    background: transparent;
+  }
+
+  p,
+  span,
+  li,
+  dt,
+  dd {
+    background-color: transparent;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  summary:focus-visible {
+    outline: 2px solid var(--color-terracotta);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .ats-container {
+    @apply mx-auto w-full max-w-container px-5 sm:px-8 lg:px-12;
+  }
+
+  .ats-section {
+    @apply py-16 sm:py-20 lg:py-28;
+  }
+
+  /* Pure floating eyebrow — no box behind text */
+  .ats-eyebrow {
+    @apply inline-flex items-center gap-3 font-sans text-eyebrow font-bold uppercase tracking-[0.2em];
+  }
+
+  /* Atmospheric sky-to-horizon studio gradients inspired by sculptural reference */
+  .ats-horizon-hero {
+    background: linear-gradient(
+      180deg,
+      rgba(233, 223, 204, 0.72) 0%,
+      rgba(243, 216, 207, 0.42) 38%,
+      #FAF9F5 100%
+    );
+  }
+
+  .ats-horizon-page {
+    background: linear-gradient(
+      180deg,
+      rgba(233, 223, 204, 0.58) 0%,
+      rgba(240, 237, 207, 0.36) 52%,
+      #FAF9F5 100%
+    );
+  }
+
+  .ats-horizon-blush {
+    background: linear-gradient(
+      165deg,
+      rgba(243, 216, 207, 0.72) 0%,
+      rgba(243, 216, 207, 0.44) 48%,
+      rgba(250, 249, 245, 0.96) 100%
+    );
+  }
+
+  .ats-horizon-cream {
+    background: linear-gradient(
+      180deg,
+      rgba(240, 237, 207, 0.65) 0%,
+      rgba(233, 223, 204, 0.34) 60%,
+      #FAF9F5 100%
+    );
+  }
+
+  .ats-botanical-canvas {
+    background: linear-gradient(
+      160deg,
+      #586B50 0%,
+      #354A37 100%
+    );
+  }
+
+  /* Sculptural arch frame echoing rounded organic monoliths */
+  .ats-arch-frame {
+    border-radius: 999px 999px 28px 28px;
+  }
+
+  .ats-editorial-rule {
+    @apply border-b border-warm-charcoal/15;
+  }
+
+  .ats-input {
+    @apply w-full border-0 border-b border-warm-charcoal/25 bg-transparent px-1 py-3 font-sans text-[15px] text-warm-charcoal placeholder:text-warm-charcoal/40 transition-colors duration-200 focus:border-terracotta focus:outline-none focus:ring-0;
+  }
+}
+
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.ats-float-slow {
+  animation: gentleFloat 7s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .ats-float-slow {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
